@@ -28,5 +28,5 @@ USER bun
 COPY --chmod=0755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
-    CMD bun -e "const r = await fetch('http://127.0.0.1:' + (process.env.PORT || '8000') + '/health'); process.exit(r.ok ? 0 : 1)"
+    CMD bun -e "const r = await fetch('http://127.0.0.1:' + (process.env.PORT || '8000') + '/health', { method: 'HEAD' }); process.exit(r.ok ? 0 : 1)"
 ENTRYPOINT ["docker-entrypoint.sh"]
