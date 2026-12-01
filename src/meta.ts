@@ -99,10 +99,20 @@ export const CATALOG_DOC_MD =
   "**Query and control your Hue lights with SQL.** This [VGI](https://query.farm/vgi) worker " +
   "talks to a Hue bridge on your network: read the live state of every light, room, zone, " +
   "scene and sensor as tables, join it with anything else in DuckDB, and switch lights from a " +
-  "query.\n\n" +
+  "query. It uses the bridge's [CLIP v2 API](https://developers.meethue.com/develop/hue-api-v2/).\n\n" +
   "Attach it with an application key (created by pressing the bridge's link button); the " +
   "bridge itself is discovered on your network. Pass the key with `getenv(...)` to keep it out of your SQL; DuckDB " +
   "redacts it either way.";
+
+/** The one-line description directories show: one plain paragraph, no Markdown, no function list. */
+export const CATALOG_COMMENT =
+  "Philips Hue smart lighting in DuckDB: read the live state of the lights, rooms, " +
+  "zones, scenes and sensors on a Hue bridge as SQL tables, and switch lights from a query.";
+
+/** The main schema's one-line comment. */
+export const SCHEMA_COMMENT =
+  "Every table and function for the attached Hue bridge: inventory tables with " +
+  "live state, and control functions that change lights, rooms, zones and scenes.";
 
 export const SCHEMA_DOC_LLM =
   "Everything for the attached Hue bridge lives in `main`. The inventory tables take no " +

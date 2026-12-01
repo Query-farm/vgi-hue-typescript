@@ -1,9 +1,13 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-01)
 
 Initial worker generated from the VGI starter template.
 
+- Protocol vgi.v3 3.4: `@query-farm/vgi` ~0.50.0 → ~0.52.3, `@query-farm/vgi-rpc` ^0.29.7 → ^0.30.3,
+  Haybarn 2.0.0rc11 → 2.0.1rc3 for tests.
+- Catalog and schema comments are now one plain sentence (they were the long Markdown docs), and
+  the catalog docs link the Hue CLIP v2 API.
 - Colours by CIE xy, gradients and effects on `hue.main.lights`:
   - `color_x` / `color_y` are updatable: the xy is sent as is (no hex round trip); setting one
     keeps the light's current value for the other. Refused before anything is sent: together

@@ -10,7 +10,7 @@ import { ATTACH_OPTIONS } from "./attach.ts";
 import { recallSceneFn, setGradientFn, setLightFn, setLightsFn, setRoomFn } from "./control.ts";
 import { lightsTable, roomsTable, scenesTable, sensorsTable } from "./inventory.ts";
 import { lightsUpdateFn } from "./lights_write.ts";
-import { CATALOG_DOC_MD, CATALOG_NAME, CATALOG_TAGS, SCHEMA_DOC_MD, SCHEMA_TAGS, SOURCE_URL } from "./meta.ts";
+import { CATALOG_COMMENT, CATALOG_NAME, CATALOG_TAGS, SCHEMA_COMMENT, SCHEMA_TAGS, SOURCE_URL } from "./meta.ts";
 
 /**
  * Read-only inventory, exposed as tables: SELECT * FROM hue.main.lights.
@@ -61,14 +61,14 @@ const ALL_EXAMPLES = [
 
 export const CATALOG: CatalogDescriptor = {
   name: CATALOG_NAME,
-  comment: CATALOG_DOC_MD,
+  comment: CATALOG_COMMENT,
   sourceUrl: SOURCE_URL,
   tags: CATALOG_TAGS,
   attachOptions: ATTACH_OPTIONS,
   schemas: [
     {
       path: ["main"],
-      comment: SCHEMA_DOC_MD,
+      comment: SCHEMA_COMMENT,
       functions: FUNCTIONS,
       tables: TABLES,
       tags: { ...SCHEMA_TAGS, "vgi.example_queries": JSON.stringify(ALL_EXAMPLES) },
